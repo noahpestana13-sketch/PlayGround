@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1018" />
+  <title>NEON PURSUIT — City Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Pursuit"><span class="brand-mark">N</span><span>NEON<span class="brand-light">PURSUIT</span></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="status-label">FREE ROAM</span><span class="top-sep">/</span><span>PACIFIC CITY</span></div>
+      <div class="wallet"><span class="wallet-icon">$</span><span id="bank-value">$ 2,500</span></div>
+    </header>
+
+    <section id="menu-screen" class="screen active">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LA CITTÀ È TUA. PER ORA.</div>
+        <h1>OUTRUN<br><span>THE LAW.</span></h1>
+        <p>Brucia l'asfalto, semina la polizia e fai della città il tuo playground. Quanto a lungo riuscirai a restare in fuga?</p>
+        <button id="start-btn" class="primary-btn"><span>INIZIA LA FUGA</span><span class="button-arrow">↗</span></button>
+        <button id="garage-open" class="secondary-btn"><span class="garage-symbol">▧</span> GARAGE <span class="garage-count" id="garage-count">01 AUTO</span></button>
+        <div class="best-run">RECORD PERSONALE <strong id="best-value">00:00</strong></div>
+      </div>
+      <div class="hero-stamp"><span>NO</span><span>LIMITS</span><b>01 — 06</b></div>
+      <div class="menu-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>PER GUIDARE</span></div>
+      <div class="bottom-credit">PACIFIC CITY <span>•</span> EST. 2025</div>
+    </section>
+
+    <section id="hud" class="hud hidden">
+      <div class="wanted-panel"><div class="panel-label">LIVELLO RICERCATO <span id="heat-label">CALMO</span></div><div id="stars" class="stars">☆ ☆ ☆ ☆ ☆ ☆</div><div class="police-line"><span class="police-dot"></span><span id="police-count">NESSUNA UNITÀ IN CODA</span></div></div>
+      <div class="run-clock"><span class="clock-caption">TEMPO IN FUGA</span><strong id="timer">00:00</strong><span class="earn-rate">+$<b id="rate">10</b> / SEC</span></div>
+      <div class="hud-right"><div class="cash-earned"><span>GUADAGNATO</span><strong id="earned">$ 0</strong></div><button id="pause-btn" class="pause-btn" aria-label="Pausa">Ⅱ</button></div>
+      <div class="speedometer"><div class="speed-label">VELOCITÀ <small>KM/H</small></div><div class="speed-value"><span id="speed">000</span><small>KM/H</small></div><div class="speed-track"><i id="speed-fill"></i></div></div>
+      <div id="escape-alert" class="escape-alert">SEMINALI PER PERDERE IL RICERCATO <span id="escape-progress">········</span></div>
+      <div id="stunt-toast" class="stunt-toast"><strong>BIG AIR!</strong><span>+ $250</span></div>
+      <div class="controls-hint"><span><b>W A S D</b> GUIDA</span><span><b>SHIFT</b> NITRO</span><span><b>SPACE</b> FRENO A MANO</span><span><b>R</b> RADDRIZZA</span></div>
+      <div class="mobile-controls"><button data-key="ArrowUp" class="touch-up">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><button data-key="Shift" class="touch-nitro">N₂O</button></div>
+    </section>
+
+    <section id="garage-screen" class="modal-screen">
+      <div class="garage-window">
+        <div class="modal-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> OFFICINA</div><h2>IL TUO <span>GARAGE.</span></h2></div><button class="close-btn" data-close="garage-screen">×</button></div>
+        <div class="garage-content"><div class="car-preview"><div class="preview-glow"></div><div id="garage-car-name" class="preview-name">STREET DEMON</div><div id="garage-car-type" class="preview-type">SPORT • CLASSE B</div><div class="preview-spec"><span>VELOCITÀ<strong id="stat-speed">72</strong></span><span>ACCELERAZIONE<strong id="stat-accel">68</strong></span><span>MANEGGEVOLEZZA<strong id="stat-handling">75</strong></span></div></div>
+          <div class="garage-options"><div class="option-title">SCEGLI LA TUA AUTO <span>01 / 03</span></div><div id="car-list" class="car-list"></div><div class="option-title customization-title">PERSONALIZZA <span>IL TUO STILE</span></div><div class="custom-row"><span>VERNICE</span><div id="paint-options" class="swatches"></div></div><div class="custom-row"><span>CERCHIONI</span><div id="wheel-options" class="chips"><button data-wheel="0">STOCK</button><button data-wheel="1">DARK</button><button data-wheel="2">GOLD</button></div></div><div class="custom-row"><span>SPOILER</span><button id="spoiler-toggle" class="toggle-option">NO <i></i></button></div><button id="garage-action" class="primary-btn garage-action"><span>SELEZIONA AUTO</span><span class="button-arrow">↗</span></button></div></div>
+        <div class="garage-foot"><span>LE MODIFICHE SONO SALVATE AUTOMATICAMENTE</span><span>FATTO CON <b>VELOCITÀ</b> IN PACIFIC CITY</span></div>
+      </div>
+    </section>
+
+    <section id="end-screen" class="modal-screen"><div class="result-window"><button class="close-btn" data-close="end-screen">×</button><div class="eyebrow"><span class="eyebrow-line"></span> FINE CORSA</div><h2>TI HANNO<br><span>PRESO.</span></h2><p>La città non dimentica. La prossima volta spingiti oltre.</p><div class="result-stats"><div><span>TEMPO IN FUGA</span><strong id="result-time">00:00</strong></div><div><span>LIVELLO MASSIMO</span><strong id="result-stars">☆☆☆☆☆☆</strong></div><div><span>BONUS ACROBAZIE</span><strong id="result-stunts">$ 0</strong></div></div><div class="payout"><span>RICOMPENSA TOTALE</span><strong id="result-cash">$ 0</strong></div><button id="retry-btn" class="primary-btn"><span>RIPROVA</span><span class="button-arrow">↗</span></button><button id="end-garage-btn" class="secondary-btn">TORNA AL GARAGE</button></div></section>
+    <div id="pause-screen" class="pause-overlay"><div><div class="eyebrow">PAUSA PIT STOP</div><h2>PRENDI<br><span>FIATO.</span></h2><button id="resume-btn" class="primary-btn"><span>TORNA IN STRADA</span><span class="button-arrow">↗</span></button><button id="quit-btn" class="secondary-btn">ABBANDONA LA FUGA</button></div></div>
+    <div id="toast" class="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
